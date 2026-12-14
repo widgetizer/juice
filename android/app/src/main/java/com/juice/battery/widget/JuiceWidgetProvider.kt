@@ -1,0 +1,74 @@
+package com.juice.battery.widget
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.widget.RemoteViews
+import com.juice.battery.MainActivity
+import com.juice.battery.R
+import com.juice.battery.prefs.JuicePreferencesStore
+import com.juice.battery.sensors.BatteryService
+
+class JuiceWidgetProvider : AppWidgetProvider() {
+
+    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        for (appWidgetId in appWidgetIds) {
+            updateWidget(context, appWidgetManager, appWidgetId)
+        }
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        when (intent.action) {
+            Intent.ACTION_POWER_CONNECTED,
+            Intent.ACTION_POWER_DISCONNECTED,
+            Intent.ACTION_BATTERY_LOW,
+            Intent.ACTION_BATTERY_OKAY -> requestUpdate(context)
+        }
+    }
+
+    companion object {
+        fun requestUpdate(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, JuiceWidgetProvider::class.java))
+            for (id in ids) {
+                updateWidget(context, manager, id)
+            }
+        }
+
+        private fun updateWidget(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
+            val prefs = JuicePreferencesStore(context).load()
+            val snap = BatteryService.readCurrent(context)
+
+            val views = RemoteViews(context.packageName, R.layout.widget_juice)
+            val vesselBmp = JuiceWidgetRenderer.renderBatteryVessel(
+                widthPx = 120,
+                heightPx = 210,
+                fillFraction = snap.level,
+                liquidColorArgb = prefs.liquidColorArgb
+            )
+            views.setImageViewBitmap(R.id.widget_vessel_image, vesselBmp)
+            views.setTextViewText(R.id.widget_percent_text, "${snap.percentageInt}%")
+            val status = if (snap.chargingState.isActivelyCharging) {
+                "⚡ ${snap.chargingState.statusLabel}"
+            } else {
+                snap.chargingState.statusLabel
+            }
+            views.setTextViewText(R.id.widget_status_text, status)
+
+            val launchIntent = Intent(context, MainActivity::class.java)
+            val pending = PendingIntent.getActivity(
+                context,
+                0,
+                launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_root, pending)
+
+            manager.updateAppWidget(appWidgetId, views)
+        }
+    }
+}

@@ -1,0 +1,343 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3A9BBBA774F5A8F404B98F2E /* JUICEApp.swift */ = {isa = PBXBuildFile; fileRef = 6898416CC37B992D300D5DCB /* JUICEApp.swift */; };
+		1AF8B790CD2945F3893E6791 /* ContentView.swift */ = {isa = PBXBuildFile; fileRef = 74110D2D5425B74E6D99ABBC /* ContentView.swift */; };
+		C92E07279F7FA696840198E2 /* SettingsSheet.swift */ = {isa = PBXBuildFile; fileRef = 3094E1C2922E0E65F4FF54E4 /* SettingsSheet.swift */; };
+		9D2D86398EEB26C6793D10E2 /* VolumeSolver.swift */ = {isa = PBXBuildFile; fileRef = 228548DD2487695AAE812A71 /* VolumeSolver.swift */; };
+		435D8A2045044DFEA9BD9C98 /* LiquidSimulation.swift */ = {isa = PBXBuildFile; fileRef = 60A2919E9E39F8ABE0BAB08B /* LiquidSimulation.swift */; };
+		3DFA878B1120727BFCFFE808 /* BubbleEngine.swift */ = {isa = PBXBuildFile; fileRef = 83785C7B4704643624A9707A /* BubbleEngine.swift */; };
+		A82D406EB4856715A646CA02 /* MotionService.swift */ = {isa = PBXBuildFile; fileRef = 39741B49C81B78ACC4128D81 /* MotionService.swift */; };
+		3A28A07F3075D5A17A7A0521 /* BatteryService.swift */ = {isa = PBXBuildFile; fileRef = 3F0B0825DCF990030FD28461 /* BatteryService.swift */; };
+		540077EA768F6A7A7BA47227 /* JuiceAudioEngine.swift */ = {isa = PBXBuildFile; fileRef = 58B1BF755AB147F69369F6F6 /* JuiceAudioEngine.swift */; };
+		B2C8B6CAE68E1A6FC3E267DC /* LiquidMetalView.swift */ = {isa = PBXBuildFile; fileRef = 0245A2457126D6C69820CD58 /* LiquidMetalView.swift */; };
+		53D02BD6190052DD26973AB2 /* LiquidShaders.metal */ = {isa = PBXBuildFile; fileRef = 208366DFA07C554F2DA19875 /* LiquidShaders.metal */; };
+		0A936D6492519C0F5E85E212 /* JuicePreferences.swift */ = {isa = PBXBuildFile; fileRef = EA6427BBCA0ADD9CBDD7589A /* JuicePreferences.swift */; };
+		EF0DABEE8A0E6E84AF95BC94 /* BatterySnapshot.swift */ = {isa = PBXBuildFile; fileRef = A1B8B526521440565D17E68F /* BatterySnapshot.swift */; };
+		1AD2BF18D8E46200C21E7FCA /* JUICEWidget.swift */ = {isa = PBXBuildFile; fileRef = CAD07D35BBEF627FBE6BA5AD /* JUICEWidget.swift */; };
+		166303AB1C6FF89462BE4888 /* JUICEWidgetBundle.swift */ = {isa = PBXBuildFile; fileRef = EDA776124AF605904B830004 /* JUICEWidgetBundle.swift */; };
+		2728B9AD0F2CA120E00A8E0A /* JuicePreferences.swift */ = {isa = PBXBuildFile; fileRef = EA6427BBCA0ADD9CBDD7589A /* JuicePreferences.swift */; };
+		CC0CD0DEF12F5A57E561A885 /* BatterySnapshot.swift */ = {isa = PBXBuildFile; fileRef = A1B8B526521440565D17E68F /* BatterySnapshot.swift */; };
+		47F423337971D9A88F29D055 /* LiquidPhysicsAndBubbleTests.swift */ = {isa = PBXBuildFile; fileRef = 5E9B9ACAF7FB6CE362507F00 /* LiquidPhysicsAndBubbleTests.swift */; };
+		439C918C7199739F4FC77A8E /* JUICEWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 01AE95A71645F7C6E88E4697 /* JUICEWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		373ED43413F43F121CDDCD2E = {isa = PBXContainerItemProxy; containerPortal = 77696E37D75B365E00A3C732; proxyType = 1; remoteGlobalIDString = CCFF9288EFE114F90295A89D; remoteInfo = JUICEWidgetExtension; };
+		0F10CC103F92DE909A3251D6 = {isa = PBXContainerItemProxy; containerPortal = 77696E37D75B365E00A3C732; proxyType = 1; remoteGlobalIDString = 0A1D1B958922F39EFB59FFBA; remoteInfo = JUICE; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C3E3DBF83A2927642EE38306 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				439C918C7199739F4FC77A8E /* JUICEWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6898416CC37B992D300D5DCB /* JUICEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/App/JUICEApp.swift"; sourceTree = "<group>"; };
+		74110D2D5425B74E6D99ABBC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/App/ContentView.swift"; sourceTree = "<group>"; };
+		3094E1C2922E0E65F4FF54E4 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/App/SettingsSheet.swift"; sourceTree = "<group>"; };
+		228548DD2487695AAE812A71 /* VolumeSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Physics/VolumeSolver.swift"; sourceTree = "<group>"; };
+		60A2919E9E39F8ABE0BAB08B /* LiquidSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Physics/LiquidSimulation.swift"; sourceTree = "<group>"; };
+		83785C7B4704643624A9707A /* BubbleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Physics/BubbleEngine.swift"; sourceTree = "<group>"; };
+		39741B49C81B78ACC4128D81 /* MotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Sensors/MotionService.swift"; sourceTree = "<group>"; };
+		3F0B0825DCF990030FD28461 /* BatteryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Sensors/BatteryService.swift"; sourceTree = "<group>"; };
+		58B1BF755AB147F69369F6F6 /* JuiceAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Audio/JuiceAudioEngine.swift"; sourceTree = "<group>"; };
+		0245A2457126D6C69820CD58 /* LiquidMetalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Rendering/LiquidMetalView.swift"; sourceTree = "<group>"; };
+		208366DFA07C554F2DA19875 /* LiquidShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = "JUICE/Rendering/LiquidShaders.metal"; sourceTree = "<group>"; };
+		EA6427BBCA0ADD9CBDD7589A /* JuicePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Shared/JuicePreferences.swift"; sourceTree = "<group>"; };
+		A1B8B526521440565D17E68F /* BatterySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICE/Shared/BatterySnapshot.swift"; sourceTree = "<group>"; };
+		CAD07D35BBEF627FBE6BA5AD /* JUICEWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICEWidget/JUICEWidget.swift"; sourceTree = "<group>"; };
+		EDA776124AF605904B830004 /* JUICEWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICEWidget/JUICEWidgetBundle.swift"; sourceTree = "<group>"; };
+		5E9B9ACAF7FB6CE362507F00 /* LiquidPhysicsAndBubbleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JUICETests/LiquidPhysicsAndBubbleTests.swift"; sourceTree = "<group>"; };
+		73AD16181FDDB7427288C6BD /* JUICE.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JUICE.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01AE95A71645F7C6E88E4697 /* JUICEWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JUICEWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		680AB12F59344F02EE7A50C7 /* JUICETests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JUICETests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		07A1AD05F7D7C6BFCDB10022 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		918ECAD9815736B69CBA220C = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C30D85AB3B7FEDE4A3D69A90 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B9B8DBC97B2054281802674F = {
+			isa = PBXGroup;
+			children = (
+				6898416CC37B992D300D5DCB /* JUICEApp.swift */,
+				74110D2D5425B74E6D99ABBC /* ContentView.swift */,
+				3094E1C2922E0E65F4FF54E4 /* SettingsSheet.swift */,
+				228548DD2487695AAE812A71 /* VolumeSolver.swift */,
+				60A2919E9E39F8ABE0BAB08B /* LiquidSimulation.swift */,
+				83785C7B4704643624A9707A /* BubbleEngine.swift */,
+				39741B49C81B78ACC4128D81 /* MotionService.swift */,
+				3F0B0825DCF990030FD28461 /* BatteryService.swift */,
+				58B1BF755AB147F69369F6F6 /* JuiceAudioEngine.swift */,
+				0245A2457126D6C69820CD58 /* LiquidMetalView.swift */,
+				208366DFA07C554F2DA19875 /* LiquidShaders.metal */,
+				EA6427BBCA0ADD9CBDD7589A /* JuicePreferences.swift */,
+				A1B8B526521440565D17E68F /* BatterySnapshot.swift */,
+				CAD07D35BBEF627FBE6BA5AD /* JUICEWidget.swift */,
+				EDA776124AF605904B830004 /* JUICEWidgetBundle.swift */,
+				5E9B9ACAF7FB6CE362507F00 /* LiquidPhysicsAndBubbleTests.swift */,
+				5C3301D8292DBACEA69EE035 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5C3301D8292DBACEA69EE035 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73AD16181FDDB7427288C6BD /* JUICE.app */,
+				01AE95A71645F7C6E88E4697 /* JUICEWidgetExtension.appex */,
+				680AB12F59344F02EE7A50C7 /* JUICETests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0A1D1B958922F39EFB59FFBA /* JUICE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C984843A9CF915DAA65EDA8;
+			buildPhases = (3A726B34EDBF293EE21C0635, 07A1AD05F7D7C6BFCDB10022, C3E3DBF83A2927642EE38306);
+			buildRules = ();
+			dependencies = (FD759C3A0801A767A1C8B5C5);
+			name = JUICE;
+			productName = JUICE;
+			productReference = 73AD16181FDDB7427288C6BD;
+			productType = "com.apple.product-type.application";
+		};
+		CCFF9288EFE114F90295A89D /* JUICEWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6AF4F9EB7EE931696D9C918B;
+			buildPhases = (7F5AB63C30484A5C3020596B, 918ECAD9815736B69CBA220C);
+			buildRules = ();
+			dependencies = ();
+			name = JUICEWidgetExtension;
+			productName = JUICEWidgetExtension;
+			productReference = 01AE95A71645F7C6E88E4697;
+			productType = "com.apple.product-type.app-extension";
+		};
+		76CDA3BDC86001291C1919F1 /* JUICETests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 38FE7F3B83B065D9BFAC4A96;
+			buildPhases = (538D3E49D70BE382997AA76F, C30D85AB3B7FEDE4A3D69A90);
+			buildRules = ();
+			dependencies = (1B8EBDF6ECB4F7DB334D6D8B);
+			name = JUICETests;
+			productName = JUICETests;
+			productReference = 680AB12F59344F02EE7A50C7;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		77696E37D75B365E00A3C732 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 312AEC4A30A709044C1B251A;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			mainGroup = B9B8DBC97B2054281802674F;
+			productRefGroup = 5C3301D8292DBACEA69EE035;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (0A1D1B958922F39EFB59FFBA, CCFF9288EFE114F90295A89D, 76CDA3BDC86001291C1919F1);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3A726B34EDBF293EE21C0635 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A9BBBA774F5A8F404B98F2E,
+				1AF8B790CD2945F3893E6791,
+				C92E07279F7FA696840198E2,
+				9D2D86398EEB26C6793D10E2,
+				435D8A2045044DFEA9BD9C98,
+				3DFA878B1120727BFCFFE808,
+				A82D406EB4856715A646CA02,
+				3A28A07F3075D5A17A7A0521,
+				540077EA768F6A7A7BA47227,
+				B2C8B6CAE68E1A6FC3E267DC,
+				53D02BD6190052DD26973AB2,
+				0A936D6492519C0F5E85E212,
+				EF0DABEE8A0E6E84AF95BC94,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F5AB63C30484A5C3020596B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1AD2BF18D8E46200C21E7FCA,
+				166303AB1C6FF89462BE4888,
+				2728B9AD0F2CA120E00A8E0A,
+				CC0CD0DEF12F5A57E561A885,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		538D3E49D70BE382997AA76F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47F423337971D9A88F29D055,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FD759C3A0801A767A1C8B5C5 = {isa = PBXTargetDependency; target = CCFF9288EFE114F90295A89D; targetProxy = 373ED43413F43F121CDDCD2E; };
+		1B8EBDF6ECB4F7DB334D6D8B = {isa = PBXTargetDependency; target = 0A1D1B958922F39EFB59FFBA; targetProxy = 0F10CC103F92DE909A3251D6; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EC499ACEFE2E35793E096049 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		71AB8EB18435CDE3C204F029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		43FA6DDA98C73CAA66E6024D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JUICE/JUICE.entitlements;
+				INFOPLIST_FILE = JUICE/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Debug;
+		};
+		D227FC3511A1F5DCE8977B4F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JUICE/JUICE.entitlements;
+				INFOPLIST_FILE = JUICE/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = Release;
+		};
+		7862B11FE3EB0AB1AAD8A26F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JUICEWidget/JUICEWidget.entitlements;
+				INFOPLIST_FILE = JUICEWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+			};
+			name = Debug;
+		};
+		C62CFCAB982FF1FF2B4F8D4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = JUICEWidget/JUICEWidget.entitlements;
+				INFOPLIST_FILE = JUICEWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+			};
+			name = Release;
+		};
+		9F875351888BB5986C607799 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JUICE.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JUICE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+			};
+			name = Debug;
+		};
+		3F763BA76E6D15E8A6FF2E51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JUICE.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/JUICE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.juice.battery.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		312AEC4A30A709044C1B251A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (EC499ACEFE2E35793E096049, 71AB8EB18435CDE3C204F029);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C984843A9CF915DAA65EDA8 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (43FA6DDA98C73CAA66E6024D, D227FC3511A1F5DCE8977B4F);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6AF4F9EB7EE931696D9C918B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (7862B11FE3EB0AB1AAD8A26F, C62CFCAB982FF1FF2B4F8D4D);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		38FE7F3B83B065D9BFAC4A96 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (9F875351888BB5986C607799, 3F763BA76E6D15E8A6FF2E51);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 77696E37D75B365E00A3C732 /* Project object */;
+}
