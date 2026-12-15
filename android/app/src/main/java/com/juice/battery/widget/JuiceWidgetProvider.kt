@@ -11,10 +11,12 @@ import com.juice.battery.MainActivity
 import com.juice.battery.R
 import com.juice.battery.prefs.JuicePreferencesStore
 import com.juice.battery.sensors.BatteryService
+import com.juice.battery.sensors.ChargingState
 
 class JuiceWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        ChargingMonitorJobService.schedule(context)
         for (appWidgetId in appWidgetIds) {
             updateWidget(context, appWidgetManager, appWidgetId)
         }
@@ -32,6 +34,7 @@ class JuiceWidgetProvider : AppWidgetProvider() {
 
     companion object {
         fun requestUpdate(context: Context, forceUnplugged: Boolean = false) {
+            ChargingMonitorJobService.schedule(context)
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, JuiceWidgetProvider::class.java))
             for (id in ids) {
@@ -48,26 +51,26 @@ class JuiceWidgetProvider : AppWidgetProvider() {
             val prefs = JuicePreferencesStore(context).load()
             val rawSnap = BatteryService.readCurrent(context)
             val snap = if (forceUnplugged) {
-                rawSnap.copy(chargingState = com.juice.battery.sensors.ChargingState.UNPLUGGED)
+                rawSnap.copy(chargingState = ChargingState.UNPLUGGED)
             } else {
                 rawSnap
             }
 
             val views = RemoteViews(context.packageName, R.layout.widget_juice)
-            val vesselBmp = JuiceWidgetRenderer.renderBatteryVessel(
-                widthPx = 120,
-                heightPx = 210,
+            val vesselBmp = JuiceWidgetRenderer.renderHorizontalVessel(
+                widthPx = 320,
+                heightPx = 128,
                 fillFraction = snap.level,
                 liquidColorArgb = prefs.liquidColorArgb
             )
             views.setImageViewBitmap(R.id.widget_vessel_image, vesselBmp)
-            views.setTextViewText(R.id.widget_percent_text, "${snap.percentageInt}%")
-            val status = if (snap.chargingState.isActivelyCharging) {
-                "⚡ ${snap.chargingState.statusLabel}"
+
+            val label = if (snap.chargingState.isActivelyCharging) {
+                "⚡ ${snap.percentageInt}%"
             } else {
-                snap.chargingState.statusLabel
+                "${snap.percentageInt}%"
             }
-            views.setTextViewText(R.id.widget_status_text, status)
+            views.setTextViewText(R.id.widget_percent_text, label)
 
             val launchIntent = Intent(context, MainActivity::class.java)
             val pending = PendingIntent.getActivity(

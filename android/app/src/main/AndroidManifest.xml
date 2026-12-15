@@ -31,5 +31,10 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/juice_widget_info" />
         </receiver>
+
+        <service
+            android:name=".widget.ChargingMonitorJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>

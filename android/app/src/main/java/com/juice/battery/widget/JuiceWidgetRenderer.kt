@@ -10,7 +10,10 @@ import android.graphics.RectF
 import android.graphics.Shader
 
 object JuiceWidgetRenderer {
-    fun renderBatteryVessel(
+    /**
+     * Renders a horizontal 2x1 transparent glass battery vessel with liquid filling left-to-right.
+     */
+    fun renderHorizontalVessel(
         widthPx: Int,
         heightPx: Int,
         fillFraction: Float,
@@ -21,34 +24,47 @@ object JuiceWidgetRenderer {
 
         val w = widthPx.toFloat()
         val h = heightPx.toFloat()
-        val capH = h * 0.07f
-        val capW = w * 0.36f
-        val capLeft = (w - capW) * 0.5f
+        val pad = 4f
+        val capW = w * 0.045f
+        val capH = h * 0.34f
+        val capTop = (h - capH) * 0.5f
 
+        // Terminal cap on right side
         val capPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(130, 220, 230, 245)
+            color = Color.argb(145, 225, 235, 248)
         }
-        canvas.drawRoundRect(RectF(capLeft, 0f, capLeft + capW, capH), 6f, 6f, capPaint)
+        canvas.drawRoundRect(
+            RectF(w - pad - capW, capTop, w - pad, capTop + capH),
+            6f,
+            6f,
+            capPaint
+        )
 
-        val bodyTop = capH + 4f
-        val bodyRect = RectF(4f, bodyTop, w - 4f, h - 4f)
-        val corner = w * 0.22f
+        val bodyRight = w - pad - capW - 4f
+        val bodyRect = RectF(pad, pad, bodyRight, h - pad)
+        val corner = h * 0.24f
 
+        // Subtle translucent glass interior
         val cavityPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(35, 255, 255, 255)
+            color = Color.argb(48, 16, 22, 34)
         }
         canvas.drawRoundRect(bodyRect, corner, corner, cavityPaint)
 
         val clamped = fillFraction.coerceIn(0f, 1f)
         if (clamped > 0.01f) {
-            val innerRect = RectF(bodyRect.left + 4f, bodyRect.top + 4f, bodyRect.right - 4f, bodyRect.bottom - 4f)
+            val innerRect = RectF(
+                bodyRect.left + 4f,
+                bodyRect.top + 4f,
+                bodyRect.right - 4f,
+                bodyRect.bottom - 4f
+            )
             val clipPath = Path().apply {
                 addRoundRect(innerRect, corner * 0.85f, corner * 0.85f, Path.Direction.CW)
             }
             canvas.save()
             canvas.clipPath(clipPath)
 
-            val fillTop = innerRect.bottom - innerRect.height() * clamped
+            val fillRight = innerRect.left + innerRect.width() * clamped
             val darkColor = Color.rgb(
                 (Color.red(liquidColorArgb) * 0.55f).toInt(),
                 (Color.green(liquidColorArgb) * 0.55f).toInt(),
@@ -56,34 +72,35 @@ object JuiceWidgetRenderer {
             )
             val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = LinearGradient(
-                    0f, fillTop, 0f, innerRect.bottom,
-                    liquidColorArgb, darkColor, Shader.TileMode.CLAMP
+                    innerRect.left, 0f, fillRight, 0f,
+                    darkColor, liquidColorArgb, Shader.TileMode.CLAMP
                 )
             }
-            canvas.drawRect(innerRect.left, fillTop, innerRect.right, innerRect.bottom, fillPaint)
+            canvas.drawRect(innerRect.left, innerRect.top, fillRight, innerRect.bottom, fillPaint)
 
-            // Meniscus highlight at liquid surface
+            // Meniscus highlight along the liquid edge
             val meniscusPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb(170, 255, 255, 255)
+                color = Color.argb(175, 255, 255, 255)
                 strokeWidth = 3f
             }
-            canvas.drawLine(innerRect.left, fillTop, innerRect.right, fillTop, meniscusPaint)
+            canvas.drawLine(fillRight, innerRect.top, fillRight, innerRect.bottom, meniscusPaint)
             canvas.restore()
         }
 
-        // Subtle left glass specular reflection streak
-        val streakX = bodyRect.left + bodyRect.width() * 0.22f
+        // Top glass specular reflection streak
+        val streakY = bodyRect.top + bodyRect.height() * 0.22f
         val streakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(45, 255, 255, 255)
+            color = Color.argb(52, 255, 255, 255)
             strokeWidth = 4f
             strokeCap = Paint.Cap.ROUND
         }
-        canvas.drawLine(streakX, bodyRect.top + 14f, streakX, bodyRect.bottom - 14f, streakPaint)
+        canvas.drawLine(bodyRect.left + 18f, streakY, bodyRect.right - 18f, streakY, streakPaint)
 
+        // Crisp outer glass rim
         val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 3f
-            color = Color.argb(145, 220, 232, 248)
+            color = Color.argb(165, 225, 236, 250)
         }
         canvas.drawRoundRect(bodyRect, corner, corner, rimPaint)
 
