@@ -61,8 +61,24 @@ object JuiceWidgetRenderer {
                 )
             }
             canvas.drawRect(innerRect.left, fillTop, innerRect.right, innerRect.bottom, fillPaint)
+
+            // Meniscus highlight at liquid surface
+            val meniscusPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.argb(170, 255, 255, 255)
+                strokeWidth = 3f
+            }
+            canvas.drawLine(innerRect.left, fillTop, innerRect.right, fillTop, meniscusPaint)
             canvas.restore()
         }
+
+        // Subtle left glass specular reflection streak
+        val streakX = bodyRect.left + bodyRect.width() * 0.22f
+        val streakPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.argb(45, 255, 255, 255)
+            strokeWidth = 4f
+            strokeCap = Paint.Cap.ROUND
+        }
+        canvas.drawLine(streakX, bodyRect.top + 14f, streakX, bodyRect.bottom - 14f, streakPaint)
 
         val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE

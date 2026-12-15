@@ -71,8 +71,31 @@ class BatteryService(
 
     companion object {
         fun readCurrent(context: Context): BatterySnapshot {
+            val bm = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
             val sticky = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-            return if (sticky != null) parseIntent(sticky) else BatterySnapshot(0.72f, ChargingState.UNPLUGGED)
+            val base = if (sticky != null) parseIntent(sticky) else BatterySnapshot(0.72f, ChargingState.UNPLUGGED)
+
+            if (bm != null) {
+                val cap = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+                val level = if (cap in 0..100) cap / 100f else base.level
+                val propStatus = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_STATUS)
+
+                val state = when {
+                    !bm.isCharging && base.chargingState == ChargingState.ACTIVELY_CHARGING -> {
+                        if (propStatus == BatteryManager.BATTERY_STATUS_FULL) {
+                            ChargingState.CONNECTED_FULL
+                        } else {
+                            ChargingState.UNPLUGGED
+                        }
+                    }
+                    propStatus == BatteryManager.BATTERY_STATUS_CHARGING -> ChargingState.ACTIVELY_CHARGING
+                    propStatus == BatteryManager.BATTERY_STATUS_FULL && base.chargingState.isExternalPowerConnected -> ChargingState.CONNECTED_FULL
+                    propStatus == BatteryManager.BATTERY_STATUS_DISCHARGING -> ChargingState.UNPLUGGED
+                    else -> base.chargingState
+                }
+                return BatterySnapshot(level = level, chargingState = state)
+            }
+            return base
         }
 
         fun parseIntent(intent: Intent): BatterySnapshot {

@@ -23,25 +23,35 @@ class JuiceWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         when (intent.action) {
-            Intent.ACTION_POWER_CONNECTED,
-            Intent.ACTION_POWER_DISCONNECTED,
+            Intent.ACTION_POWER_CONNECTED -> requestUpdate(context)
+            Intent.ACTION_POWER_DISCONNECTED -> requestUpdate(context, forceUnplugged = true)
             Intent.ACTION_BATTERY_LOW,
             Intent.ACTION_BATTERY_OKAY -> requestUpdate(context)
         }
     }
 
     companion object {
-        fun requestUpdate(context: Context) {
+        fun requestUpdate(context: Context, forceUnplugged: Boolean = false) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, JuiceWidgetProvider::class.java))
             for (id in ids) {
-                updateWidget(context, manager, id)
+                updateWidget(context, manager, id, forceUnplugged)
             }
         }
 
-        private fun updateWidget(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
+        private fun updateWidget(
+            context: Context,
+            manager: AppWidgetManager,
+            appWidgetId: Int,
+            forceUnplugged: Boolean = false
+        ) {
             val prefs = JuicePreferencesStore(context).load()
-            val snap = BatteryService.readCurrent(context)
+            val rawSnap = BatteryService.readCurrent(context)
+            val snap = if (forceUnplugged) {
+                rawSnap.copy(chargingState = com.juice.battery.sensors.ChargingState.UNPLUGGED)
+            } else {
+                rawSnap
+            }
 
             val views = RemoteViews(context.packageName, R.layout.widget_juice)
             val vesselBmp = JuiceWidgetRenderer.renderBatteryVessel(
